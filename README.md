@@ -6,6 +6,7 @@
 | :--- | :--- | :---: | :--- |
 | **[PubPowerLiter](skills/pubpowerliter/)** | 按 DOI、PMID 或文献清单归档全文、补图和附表，列出缺失文件 | [ZIP](https://github.com/liuxuefei99/PowerLiter/releases/download/pubpowerliter-2026.12.15/pubpowerliter.zip) | [论文归档](skills/pubpowerliter/README.md#示例指令) · [附表去重](skills/pubpowerliter/README.md#离线示例) |
 | **[WESpowerLiter](skills/wespowerliter/)** | **肿瘤 WES**　从 FASTQ 到体细胞变异检测<br>**下游分析**　MSI、CNV/LOH、突变谱、HLA 分型、新抗原预测与多区域克隆演化 | [ZIP](https://github.com/liuxuefei99/PowerLiter/releases/download/wespowerliter-2026.12.15.1/wespowerliter.zip) | [分析流程](skills/wespowerliter/README.md#分析流程) · [下游分析](skills/wespowerliter/README.md#下游分析) |
+| **[PicPowerLiter](skills/picpowerliter/)** | **一张照片，24 种风景**<br>旅行贴纸、钢笔小故事、电影海报、地图纪行与笔触油画 | [ZIP](https://github.com/liuxuefei99/PowerLiter/releases/download/picpowerliter-2026.12.15/picpowerliter.zip) | [扎龙图集](skills/picpowerliter/README.md) · [换成你的照片](skills/picpowerliter/README.md#换成你的照片) |
 
 ## 安装
 
@@ -13,12 +14,14 @@
 
 解压所选 ZIP，将包含 `SKILL.md` 的整个文件夹复制到下表中的一个目录。
 
-| 客户端 | 当前项目 | 所有项目 | PubPowerLiter | WESpowerLiter |
-| :--- | :--- | :--- | :--- | :--- |
-| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/` | `~/.agents/skills/` | `$pubpowerliter` | `$wespowerliter` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `~/.claude/skills/` | `/pubpowerliter` | `/wespowerliter` |
+| 客户端 | 当前项目 | 所有项目 | 调用示例 |
+| :--- | :--- | :--- | :--- |
+| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/` | `~/.agents/skills/` | `$pubpowerliter` · `$wespowerliter` · `$picpowerliter` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `~/.claude/skills/` | `/pubpowerliter` · `/wespowerliter` · `/picpowerliter` |
 
-离线示例需要 Python 3.10 或更高版本。文献检索见[机构访问说明](skills/pubpowerliter/references/browser-access.md)，真实 WES 项目见 [Linux 环境与路径配置](skills/wespowerliter/references/quickstart.md)。
+PicPowerLiter 解压后可直接打开 `picpowerliter/examples/index.html` 对照原片与成片。生成式创作需要支持原片编辑的图像工具。
+
+命令行示例需要 Python 3.10 或更高版本。文献检索见[机构访问说明](skills/pubpowerliter/references/browser-access.md)，真实 WES 项目见 [Linux 环境与路径配置](skills/wespowerliter/references/quickstart.md)。
 
 ### 从本地仓库安装
 
@@ -28,6 +31,7 @@
 python tools/skills.py list
 python tools/skills.py install pubpowerliter --client codex
 python tools/skills.py install wespowerliter --client codex
+python tools/skills.py install picpowerliter --client codex
 ```
 
 使用 Claude Code 时把 `codex` 换为 `claude`。只在一个项目使用时，在命令后加 `--project "项目路径"`。已有同名目录时，安装会停止，保留本地修改。

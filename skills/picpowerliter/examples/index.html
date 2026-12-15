@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>一张照片，24 种风景 · 扎龙湿地 | PicPowerLiter</title>
+<style>
+  :root {
+    --ink: #152e34;
+    --teal: #096c68;
+    --muted: #55686a;
+    --line: #ced6d1;
+    --paper: #faf9f5;
+    --mat: #eaece7;
+  }
+  * { box-sizing: border-box }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.55 "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  main { margin: auto; width: min(1200px, 92%); padding: 24px 0 48px }
+  button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  a { color: inherit; text-underline-offset: .2em }
+  :focus-visible { outline: 3px solid var(--teal); outline-offset: 4px }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+  header { border-bottom: 1px solid var(--ink); padding: 0 0 12px }
+  .brand { display: flex; align-items: center; gap: 9px; font: bold 20px Georgia, serif }
+  svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.6 }
+  .brand svg { color: var(--teal) }
+  .location { font-size: 13px; letter-spacing: .14em; color: var(--muted) }
+  .heading { margin: 26px 0 24px; scroll-margin-top: 15px }
+  h1 {
+    font: 600 clamp(32px, 4.3vw, 56px)/1.25 "Songti SC", STSong, SimSun, serif;
+    letter-spacing: .015em;
+    margin: 0;
+  }
+  h1 em { font: italic 1.13em/1 Georgia, serif; color: var(--teal); margin: 0 .09em 0 -.15em }
+  nav { display: flex; gap: 8px }
+  nav button, #close {
+    min-height: 44px;
+    min-width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid var(--line);
+    padding: 0 16px;
+    font-size: 14px;
+  }
+  nav button:hover, #close:hover { background: var(--ink); border-color: var(--ink); color: white }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 28px) }
+  figure { margin: 0; min-width: 0 }
+  .print {
+    position: relative;
+    display: block;
+    background: var(--mat);
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    max-height: 54vh;
+    max-height: 54svh;
+    cursor: zoom-in;
+  }
+  img { display: block; width: 100%; height: 100%; object-fit: contain }
+  .print::after {
+    content: "↗";
+    position: absolute;
+    bottom: 9px;
+    right: 9px;
+    background: var(--paper);
+    color: var(--ink);
+    width: 30px;
+    line-height: 30px;
+    opacity: 0;
+  }
+  .print:hover::after, .print:focus-visible::after { opacity: .95 }
+  figcaption { display: flex; align-items: baseline; gap: .75em; margin-top: 10px; font-weight: 600 }
+  .no { color: var(--teal); font: 500 14px/1.4 ui-monospace, Consolas, monospace; letter-spacing: .05em }
+  #credit, .note { color: var(--muted); font-size: 13px; margin: 6px 0 0 }
+  .index { margin: 28px 0 16px; padding: 14px 0 0; border-top: 1px solid var(--line) }
+  h2 { margin: 0; font-size: 17px }
+  .note { margin: 0 }
+  #catalog { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 22px 16px }
+  #catalog button { display: block; text-align: left; font-size: 13px; line-height: 1.5 }
+  #catalog img { aspect-ratio: 4 / 3; height: auto; background: var(--mat); margin-bottom: 9px }
+  #catalog .no { margin-right: .6em; font-size: 12px }
+  #catalog button:hover, #catalog [aria-pressed="true"] { color: var(--teal) }
+  #catalog button:hover img { outline: 1px solid var(--teal) }
+  #catalog [aria-pressed="true"] { font-weight: 700 }
+  #catalog [aria-pressed="true"] img { outline: 2px solid var(--teal); outline-offset: 3px }
+  body:has(dialog[open]) { overflow: hidden }
+  dialog { padding: 0; border: 0; background: none; width: 95vw; max-width: 95vw; color: white }
+  dialog::backdrop { background: rgba(7,20,24,.97) }
+  dialog img { height: 82vh; height: 82svh; cursor: zoom-out }
+  dialog .row { margin-bottom: 10px }
+  dialog :focus-visible { outline-color: white }
+  @media (max-width: 980px) {
+    #catalog { grid-template-columns: repeat(4,minmax(0,1fr)) }
+    nav span { display: none }
+    nav button { padding: 0 }
+  }
+  @media (max-width: 680px) {
+    main { width: 91%; padding-top: 16px }
+    .heading { margin: 20px 0 18px }
+    .brand { font-size: 17px }
+    .location { letter-spacing: .03em; font-size: 12px }
+    h1 { font-size: clamp(20px,5.6vw,32px) }
+    nav { gap: 4px }
+    figcaption { font-size: 14px; gap: .4em; margin-top: 6px }
+    #catalog { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px 12px }
+    .index { margin-top: 20px }
+    .keys { display: none }
+  }
+  @media (max-width: 540px) {
+    .pair { grid-template-columns: 1fr; gap: 15px }
+    .print { max-height: 31vh; max-height: 31svh }
+    #catalog { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  }
+  @media (max-width: 370px) {
+    .heading { gap: 4px }
+    nav button { min-width: 36px }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="row">
+    <div class="brand">
+      <svg width="32" height="24" viewBox="0 0 32 24" aria-hidden="true">
+        <path d="M1 12H31 M8 12a7 7 0 0 1 14 0 M3 16h15m3 0h8M8 20h16"/>
+      </svg>
+      PicPowerLiter
+    </div>
+    <span class="location">黑龙江 · 扎龙湿地</span>
+  </header>
+  <div class="row heading">
+    <h1>一张照片，<em>24</em> 种风景</h1>
+    <nav aria-label="切换成片">
+      <button id="previous" aria-label="上一张" aria-keyshortcuts="ArrowLeft">
+        <svg width="22" height="20" viewBox="0 0 22 20" aria-hidden="true"><path d="M9 3L2 10l7 7M2 10h18"/></svg>
+        <span>上一张</span>
+      </button>
+      <button id="next" aria-label="下一张" aria-keyshortcuts="ArrowRight">
+        <span>下一张</span>
+        <svg width="22" height="20" viewBox="0 0 22 20" aria-hidden="true"><path d="M13 3l7 7-7 7M20 10H2"/></svg>
+      </button>
+    </nav>
+  </div>
+  <section class="pair" aria-label="原片和成片对照">
+    <figure>
+      <button class="print" aria-label="放大原片" aria-haspopup="dialog">
+        <img src="zhalong/original.jpg" alt="原片，蓝天白云下的扎龙湿地，浅滩旁生着芦苇">
+      </button>
+      <figcaption><span class="no">00</span>原片 · 刘雪飞</figcaption>
+    </figure>
+    <figure>
+      <button class="print" aria-label="放大成片" aria-haspopup="dialog">
+        <img id="art" src="zhalong/29.png" alt="月夜木刻海报">
+      </button>
+      <figcaption aria-live="polite" aria-atomic="true">
+        <span class="no" id="number">29</span><span id="title">月夜木刻海报</span>
+      </figcaption>
+      <p id="credit" hidden>区域示意 · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://versatiles.org/" target="_blank" rel="noopener noreferrer">VersaTiles</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a></p>
+    </figure>
+  </section>
+  <section aria-labelledby="index">
+    <div class="row index">
+      <h2 id="index">全部风格</h2>
+      <p class="note"><span class="keys">← → 切换　·　</span>点击对照图放大</p>
+    </div>
+    <div id="catalog"></div>
+  </section>
+  <noscript>启用浏览器的 JavaScript 后即可离线切换作品。</noscript>
+</main>
+<dialog aria-labelledby="zoom-title">
+  <div class="row"><span id="zoom-title"></span><button id="close" autofocus>关闭</button></div>
+  <img id="zoom" alt="">
+</dialog>
+<script>
+  const styles = [
+    ['01','复古编辑插画'], ['02','极简纸刊海报'], ['03','撕纸场景拼贴'],
+    ['04','场景提炼版画'], ['05','照片印章档案'], ['07','象牙白抽象双联页'],
+    ['08','稚拙平涂绘画'], ['11','旅行贴纸'], ['13','照片与钢笔小故事'],
+    ['14','地理纪行'], ['15','点阵印刷海报'], ['17','双色解构组画'],
+    ['18','白纸手绘日记'], ['19','照片与余像版画'], ['20','日常情绪几何海报'],
+    ['21','复古电影海报'], ['22','水彩记忆双联页'], ['23','笔触油画'],
+    ['24','留白钢笔速写'], ['25','极简观察插画'], ['26','旅行马克笔速写'],
+    ['27','材料蒙太奇'], ['28','日光叙事插画'], ['29','月夜木刻海报']
+  ];
+  const el = id => document.getElementById(id);
+  const catalog = el('catalog');
+  const modal = document.querySelector('dialog');
+  const source = id => 'zhalong/' + id + (['11','29'].includes(id) ? '.png' : '.jpg');
+  let current;
+  const tiles = styles.map(([id, name], i) => {
+    const button = document.createElement('button');
+    const preview = new Image();
+    preview.src = source(id);
+    preview.alt = '';
+    const number = document.createElement('span');
+    number.className = 'no';
+    number.textContent = id;
+    button.append(preview, number, name);
+    button.onclick = () => {
+      select(i);
+      el('next').focus({preventScroll:true});
+      const heading = document.querySelector('.heading');
+      if (heading.getBoundingClientRect().top < 0) heading.scrollIntoView({block:'start'});
+    };
+    catalog.append(button);
+    return button;
+  });
+  function select(index, updateHash = true) {
+    current = (index + styles.length) % styles.length;
+    const [id, name] = styles[current];
+    el('art').src = source(id);
+    el('art').alt = name + '中的扎龙湿地';
+    el('number').textContent = id;
+    el('title').textContent = name;
+    el('credit').hidden = id !== '14';
+    tiles.forEach((tile,i) => tile.setAttribute('aria-pressed', String(i === current)));
+    if (updateHash) location.replace('#' + id);
+  }
+  function followHash() {
+    const i = styles.findIndex(([id]) => id === location.hash.slice(1));
+    select(i >= 0 ? i : styles.findIndex(([id]) => id === '29'), false);
+  }
+  followHash();
+  window.addEventListener('hashchange', followHash);
+  el('previous').onclick = () => select(current - 1);
+  el('next').onclick = () => select(current + 1);
+  document.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || modal.open) return;
+    if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    const step = event.key === 'ArrowLeft' ? -1 : 1;
+    if (catalog.contains(document.activeElement)) {
+      const pos = tiles.indexOf(document.activeElement);
+      tiles[(pos + step + tiles.length) % tiles.length].focus();
+    } else {
+      select(current + step);
+    }
+  });
+  document.querySelectorAll('.print').forEach(button => {
+    button.onclick = () => {
+      const image = button.querySelector('img');
+      el('zoom').src = image.src;
+      el('zoom').alt = image.alt;
+      el('zoom-title').textContent = button.nextElementSibling.innerText;
+      modal.showModal();
+    };
+  });
+  el('close').onclick = el('zoom').onclick = () => modal.close();
+</script>
+</body>
+</html>

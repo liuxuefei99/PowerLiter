@@ -1,0 +1,123 @@
+{
+  "bbox": [
+    123.875,
+    47.104,
+    124.475,
+    47.305
+  ],
+  "map_viewport": [
+    0.365,
+    0,
+    0.635,
+    0.36
+  ],
+  "stroke_scale": 1.65,
+  "fade": {
+    "left": 0.23,
+    "bottom": 0.28
+  },
+  "palette": {
+    "water": [
+      17,
+      52,
+      72,
+      225
+    ],
+    "road": [
+      17,
+      52,
+      72,
+      128
+    ],
+    "minor_road": [
+      17,
+      52,
+      72,
+      92
+    ],
+    "stream": [
+      17,
+      52,
+      72,
+      190
+    ],
+    "label": [
+      17,
+      52,
+      72,
+      254
+    ],
+    "minor_label": [
+      17,
+      52,
+      72,
+      241
+    ]
+  },
+  "header": {
+    "position": [
+      0.061,
+      0.062
+    ],
+    "title": "ZHALONG",
+    "subtitles": [
+      "HEILONGJIANG",
+      "CHINA"
+    ],
+    "local": "扎龙自然保护区",
+    "notes": [
+      "AREA REFERENCE",
+      "47.2° N    124.2° E"
+    ]
+  },
+  "place_labels": [
+    {
+      "osm_id": "tile-label-0",
+      "offset": [
+        113,
+        -80
+      ],
+      "anchor": "left"
+    },
+    {
+      "osm_id": "tile-label-1",
+      "offset": [
+        115,
+        42
+      ],
+      "anchor": "center"
+    }
+  ],
+  "marker": {
+    "point": [
+      124.2,
+      47.2
+    ],
+    "precision": "approximate_area",
+    "caption": "Approx. area",
+    "offset": [
+      36,
+      53
+    ]
+  },
+  "compass": [
+    0.306,
+    0.106
+  ],
+  "scale_bar": {
+    "position": [
+      0.269,
+      0.15
+    ],
+    "km": 4
+  },
+  "credits": [
+    {
+      "position": [
+        0.061,
+        0.25
+      ],
+      "text": "© OpenStreetMap contributors  /  VersaTiles"
+    }
+  ]
+}
