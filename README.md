@@ -5,27 +5,29 @@
 | Skill | 功能 | 下载 | 示例 |
 | :--- | :--- | :---: | :--- |
 | **[PubPowerLiter](skills/pubpowerliter/)** | 按 DOI、PMID 或文献清单归档全文、补图和附表，列出缺失文件 | [ZIP](https://github.com/liuxuefei99/knowledge-base/releases/download/pubpowerliter-2026.12.15/pubpowerliter.zip) | [论文归档](skills/pubpowerliter/README.md#示例指令) · [附表去重](skills/pubpowerliter/README.md#离线示例) |
+| **[WESpowerLiter](skills/wespowerliter/)** | 核对肿瘤与对照样本，比较体细胞变异，生成外显子分析脚本 | [ZIP](https://github.com/liuxuefei99/knowledge-base/releases/download/wespowerliter-2026.12.15/wespowerliter.zip) | [样本配对](skills/wespowerliter/README.md#样本配对) · [变异比对](skills/wespowerliter/README.md#变异比对) |
 
 ## 安装
 
 ### 从 ZIP 安装
 
-解压 ZIP，将整个 `pubpowerliter` 文件夹复制到下表中的一个目录。
+解压所选 ZIP，将包含 `SKILL.md` 的整个文件夹复制到下表中的一个目录。
 
-| 客户端 | 当前项目 | 用户的所有项目 | 调用方式 |
-| :--- | :--- | :--- | :--- |
-| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/` | `~/.agents/skills/` | `$pubpowerliter` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `~/.claude/skills/` | `/pubpowerliter` |
+| 客户端 | 当前项目 | 所有项目 | PubPowerLiter | WESpowerLiter |
+| :--- | :--- | :--- | :--- | :--- |
+| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/` | `~/.agents/skills/` | `$pubpowerliter` | `$wespowerliter` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `~/.claude/skills/` | `/pubpowerliter` | `/wespowerliter` |
 
-离线脚本需要 Python 3.10 或更高版本。联网检索见[浏览器与机构访问说明](skills/pubpowerliter/references/browser-access.md)。
+离线示例需要 Python 3.10 或更高版本。文献检索见[机构访问说明](skills/pubpowerliter/references/browser-access.md)，真实 WES 项目见 [Linux 样本核对](skills/wespowerliter/references/samples.md)。
 
 ### 从本地仓库安装
 
-在仓库根目录运行以下命令，为当前用户安装 PubPowerLiter。
+在仓库根目录查看可用技能，按需选择一条安装命令。
 
 ```sh
 python tools/skills.py list
 python tools/skills.py install pubpowerliter --client codex
+python tools/skills.py install wespowerliter --client codex
 ```
 
 使用 Claude Code 时把 `codex` 换为 `claude`。只在一个项目使用时，在命令后加 `--project "项目路径"`。已有同名目录时，安装会停止，保留本地修改。

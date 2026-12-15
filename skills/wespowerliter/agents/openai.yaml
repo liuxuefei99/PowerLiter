@@ -1,0 +1,4 @@
+interface:
+  display_name: "WESpowerLiter"
+  short_description: "核对肿瘤与正常样本配对，生成外显子分析脚本，检查多区域取样设计"
+  default_prompt: "用 $wespowerliter 核对项目的设计表和双端文件名，列出肿瘤与对照配对、缺失文件和各病例的独立取样点数。先不提交分析。"

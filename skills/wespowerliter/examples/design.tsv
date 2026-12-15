@@ -1,0 +1,6 @@
+patient_id	sample_id	sample_role	tumor_site
+DEMO_A	DEMO_A_N	normal	-
+DEMO_A	DEMO_A_T1	tumor	region_1
+DEMO_A	DEMO_A_T2	tumor	region_2
+DEMO_B	DEMO_B_N	normal	-
+DEMO_B	DEMO_B_T	tumor	primary
