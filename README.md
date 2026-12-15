@@ -2,10 +2,10 @@
 
 ## 技能目录
 
-| Skill | 功能 | 下载 | 示例 |
+| Skill | 功能 | 下载 | 使用指南 |
 | :--- | :--- | :---: | :--- |
 | **[PubPowerLiter](skills/pubpowerliter/)** | 按 DOI、PMID 或文献清单归档全文、补图和附表，列出缺失文件 | [ZIP](https://github.com/liuxuefei99/knowledge-base/releases/download/pubpowerliter-2026.12.15/pubpowerliter.zip) | [论文归档](skills/pubpowerliter/README.md#示例指令) · [附表去重](skills/pubpowerliter/README.md#离线示例) |
-| **[WESpowerLiter](skills/wespowerliter/)** | 检查软件与参考文件，从 FASTQ 运行外显子比对和变异检测 | [ZIP](https://github.com/liuxuefei99/knowledge-base/releases/download/wespowerliter-2026.12.15.1/wespowerliter.zip) | [新项目](skills/wespowerliter/references/quickstart.md) · [变异比对](skills/wespowerliter/README.md#变异比对) |
+| **[WESpowerLiter](skills/wespowerliter/)** | **肿瘤 WES**　从 FASTQ 到体细胞变异检测<br>**下游分析**　MSI、CNV/LOH、突变谱、HLA 分型、新抗原预测与多区域克隆演化 | [ZIP](https://github.com/liuxuefei99/knowledge-base/releases/download/wespowerliter-2026.12.15.1/wespowerliter.zip) | [分析流程](skills/wespowerliter/README.md#分析流程) · [下游分析](skills/wespowerliter/README.md#下游分析) |
 
 ## 安装
 

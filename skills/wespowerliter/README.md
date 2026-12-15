@@ -1,8 +1,44 @@
 # WESpowerLiter
 
-人类肿瘤全外显子测序（WES）。给出 Linux 上的 FASTQ 路径，检查配对、软件和参考文件，按样本设计运行质控、比对和变异检测。
+人类肿瘤全外显子测序（WES）分析。可以从双端 FASTQ 开始，也可以用已有的 BAM、VCF 或 MAF 继续做[下游分析](#下游分析)。
 
 [下载 ZIP](https://github.com/liuxuefei99/knowledge-base/releases/download/wespowerliter-2026.12.15.1/wespowerliter.zip)　·　[安装](https://github.com/liuxuefei99/knowledge-base#安装)　·　[从 FASTQ 开始](references/quickstart.md)　·　[设计表模板](examples/design.tsv)
+
+## 分析流程
+
+双端 FASTQ → fastp 质控 → BWA-MEM 比对至 GRCh38 → 排序与标记重复 → GATK 碱基质量校正（BQSR）→ **BAM 和索引**
+
+一对 R1/R2 来自同一个样本。随包脚本能运行到哪一步，取决于是否有匹配正常对照和捕获区域文件（BED）。
+
+| 样本设计 | 运行方式与结果 |
+| --- | --- |
+| 一个样本 | 默认运行至 BQSR，保留质控报告、校正后的 BAM 和索引。 |
+| 肿瘤与匹配正常对照 | 提供捕获 BED 后，运行 Mutect2、方向偏倚建模和 FilterMutectCalls，得到过滤后的 VCF 和 PASS 变异表。 |
+| 只有肿瘤，需检测候选变异 | 另备捕获 BED、gnomAD 和正常样本面板（PoN），单独运行 `tumor-only`。候选中可能含胚系变异。 |
+
+配对项目还可以从同一组 BAM 独立运行 **Manta → Strelka2**。将两套结果规范化后，按样本、参考版本、坐标和等位基因[比较两张 PASS 表](#变异比对)，分别保留共同检出和单独检出的变异。
+
+## 下游分析
+
+按研究问题选择模块。WESpowerLiter 核对样本设计、软件和参考资源后，按项目生成或检查脚本。下游脚本单独运行，不包含在 `all` 命令中。
+
+| 分析 | 输入与方法 | 主要结果 |
+| --- | --- | --- |
+| [MSI](references/copy-number.md#msi) | MSIsensor 比较配对 BAM 中的微卫星位点 | 可评估位点数、不稳定位点数和微卫星不稳定性评分 |
+| [CNV / LOH](references/copy-number.md#拷贝数) | 从配对 BAM 和捕获区出发，按需选用 Control-FREEC、CNVkit、FACETS 或 PureCN | 拷贝数增减区段。结合等位基因信息可估计杂合性缺失、肿瘤纯度和倍性 |
+| [突变谱与 TMB](references/evolution.md#单样本与队列) | [ANNOVAR 注释与 MAF 汇总](references/variants.md#注释与-maf)，用 maftools 作图 | 突变瀑布图、SBS96 频谱。已知每例可检测区域大小时可计算肿瘤突变负荷 |
+| [HLA 分型](references/neoantigens.md#2-对照分型) | OptiType 对匹配正常样本做 I 类分型 | HLA-A、B、C 等位基因及分型质量 |
+| [新抗原预测](references/neoantigens.md#3-候选表) | VEP 注释的肿瘤变异和同一病例的 HLA 分型，使用 pVACseq 与本地 MHCflurry | 候选突变肽、对应 HLA、预测结合分值和筛选依据 |
+| [多区域克隆演化](references/evolution.md#多点设计) | 同一病例至少两个独立肿瘤取样点及匹配对照。用 MesKit 比较区域间的突变 | 共有与区域特有突变、区域热图，数据充分时可推断演化树 |
+
+### 示例 · 两个肿瘤区域共用一份正常对照
+
+```text
+$wespowerliter 核对 /work/exome 下 T1、T2 与正常对照 N 的配对和已有结果。
+分别计算两个区域的 MSI 和 CNV/LOH。用 N 做一次 HLA 分型，分别预测 T1、T2 的新抗原。
+比较两个区域共有和特有的突变与候选肽。覆盖不足的位点单列，不计为区域特有。
+先列出各模块缺少的文件和软件，再生成可以分步运行的 Linux 脚本。
+```
 
 ## 新项目
 
@@ -11,11 +47,7 @@ $wespowerliter 检查 /work/exome/raw 下的 FASTQ，项目目录用 /work/exome
 先复用服务器已有的软件和 hg38 参考，列出缺项、目标路径和安装下载命令。
 ```
 
-| 交付文件 | 可以运行到哪一步 |
-| --- | --- |
-| 一个样本的 R1 和 R2 | fastp、BWA、排序、标记重复、BQSR，输出 BAM 和索引 |
-| 已确认单肿瘤，另有捕获 BED、gnomAD 和正常样本面板 | 可单独运行 Mutect2 肿瘤模式，输出候选变异 |
-| 肿瘤和匹配正常对照各一对，另有捕获 BED | 配对 Mutect2，可加 Manta、Strelka 并比较两种结果 |
+真实数据只在获授权的 Linux 服务器上处理。`PLAN.md` 列出软件、参考文件、缺失项和下一步命令，`config.sh` 保存项目路径。可以复用已有环境，也可以单独安装核心软件并下载缺少的 GRCh38 资源。捕获 BED 请向测序方索取。
 
 在解压后的技能目录预览一个配对项目。演示只生成计划和命令，不下载参考文件或运行测序软件。
 
@@ -33,7 +65,7 @@ bash scripts/run_wes.sh demo-wes/plan/config.sh all --dry-run
 | --- | --- |
 | 测序交付清单 | [核对 R1/R2、lane 和肿瘤与对照配对](#样本配对) |
 | Mutect2 和 Strelka 的 PASS 表 | [区分共同检出与单独检出的变异](#变异比对) |
-| Linux 上的 WES 项目 | [按已有数据选择分析起点](#项目分析) |
+| Linux 上的 WES 项目 | [检查已有结果与任务进度](references/workflow.md)，[选择下游分析](#下游分析) |
 
 ## 样本配对
 
@@ -78,20 +110,3 @@ python scripts/caller_support.py --mutect2 examples/mutect2.tsv --strelka exampl
 两个位置合计 **3 条变异，1 条共同检出**。真实项目须先统一参考、拆分多等位记录并规范化。脚本只比较表格，不读取参考基因组。[查看输入要求](references/variants.md)
 
 两个命令都拒绝覆盖已有结果。再次运行时换一个输出名，或运行 `python scripts/check_examples.py` 在临时目录自测。
-
-## 项目分析
-
-```text
-$wespowerliter 按项目的 design.tsv 检查 Linux 上 raw/ 目录中的双端文件。
-列出缺失项，给出每组肿瘤和对照的 Mutect2、Strelka 脚本。先不提交任务。
-```
-
-| 模块 | 内容 |
-| --- | --- |
-| [流程与调度](references/workflow.md) | fastp、BWA、BQSR、资源检查和断点恢复 |
-| [变异与注释](references/variants.md) | Mutect2、Strelka、ANNOVAR、MAF |
-| [拷贝数与 MSI](references/copy-number.md) | FREEC、CNVkit、FACETS、PureCN、LOH |
-| [新抗原](references/neoantigens.md) | VEP、HLA 分型和 pVACseq 的输入核对 |
-| [作图与演化](references/evolution.md) | maftools、SBS96、MesKit 和 CCF |
-
-注释、拷贝数、MSI、HLA、新抗原及演化分析由助手按项目生成或检查脚本。真实数据仅在获授权的 Linux 服务器上处理。
