@@ -1,11 +1,11 @@
-# Research Skills · 技能库
+# PowerLiter
 
 ## 技能目录
 
 | Skill | 功能 | 下载 | 使用指南 |
 | :--- | :--- | :---: | :--- |
-| **[PubPowerLiter](skills/pubpowerliter/)** | 按 DOI、PMID 或文献清单归档全文、补图和附表，列出缺失文件 | [ZIP](https://github.com/liuxuefei99/knowledge-base/releases/download/pubpowerliter-2026.12.15/pubpowerliter.zip) | [论文归档](skills/pubpowerliter/README.md#示例指令) · [附表去重](skills/pubpowerliter/README.md#离线示例) |
-| **[WESpowerLiter](skills/wespowerliter/)** | **肿瘤 WES**　从 FASTQ 到体细胞变异检测<br>**下游分析**　MSI、CNV/LOH、突变谱、HLA 分型、新抗原预测与多区域克隆演化 | [ZIP](https://github.com/liuxuefei99/knowledge-base/releases/download/wespowerliter-2026.12.15.1/wespowerliter.zip) | [分析流程](skills/wespowerliter/README.md#分析流程) · [下游分析](skills/wespowerliter/README.md#下游分析) |
+| **[PubPowerLiter](skills/pubpowerliter/)** | 按 DOI、PMID 或文献清单归档全文、补图和附表，列出缺失文件 | [ZIP](https://github.com/liuxuefei99/PowerLiter/releases/download/pubpowerliter-2026.12.15/pubpowerliter.zip) | [论文归档](skills/pubpowerliter/README.md#示例指令) · [附表去重](skills/pubpowerliter/README.md#离线示例) |
+| **[WESpowerLiter](skills/wespowerliter/)** | **肿瘤 WES**　从 FASTQ 到体细胞变异检测<br>**下游分析**　MSI、CNV/LOH、突变谱、HLA 分型、新抗原预测与多区域克隆演化 | [ZIP](https://github.com/liuxuefei99/PowerLiter/releases/download/wespowerliter-2026.12.15.1/wespowerliter.zip) | [分析流程](skills/wespowerliter/README.md#分析流程) · [下游分析](skills/wespowerliter/README.md#下游分析) |
 
 ## 安装
 
@@ -44,6 +44,6 @@ python tools/skills.py pack pubpowerliter --output dist/pubpowerliter-demo.zip
 
 ## 更新与反馈
 
-从[版本记录](https://github.com/liuxuefei99/knowledge-base/releases)选择需要的版本。更新前先将旧版移出技能目录，保留自己的修改，再安装新版。
+从[版本记录](https://github.com/liuxuefei99/PowerLiter/releases)选择需要的版本。更新前先将旧版移出技能目录，保留自己的修改，再安装新版。
 
-[提交问题](https://github.com/liuxuefei99/knowledge-base/issues/new)时，请写明技能名、使用的客户端、操作系统和出错步骤。可以附脱敏后的报错信息，请勿上传登录凭据、个人文献库或未公开的数据。
+[提交问题](https://github.com/liuxuefei99/PowerLiter/issues/new)时，请写明技能名、使用的客户端、操作系统和出错步骤。可以附脱敏后的报错信息，请勿上传登录凭据、个人文献库或未公开的数据。

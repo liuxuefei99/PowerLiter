@@ -1,4 +1,4 @@
-[科研知识库](https://github.com/liuxuefei99/knowledge-base)　/　01 文献管理
+[PowerLiter](https://github.com/liuxuefei99/PowerLiter)　/　01 文献管理
 
 # PubPowerLiter
 
@@ -6,7 +6,7 @@
 
 论文正文可能把附表列为单独文件，把代码放在 GitHub，把数据存入受控数据库。PubPowerLiter 帮助 AI 助手按篇归档，让你能分清哪些材料已保存、哪些只有链接、哪些还需要核对。
 
-[下载技能包](https://github.com/liuxuefei99/knowledge-base/releases/download/pubpowerliter-2026.12.15/pubpowerliter.zip)　·　[示例指令](#示例指令)　·　[离线示例](#离线示例)　·　[归档清单](#归档清单)　·　[脚本](scripts/pubpowerliter.py)
+[下载技能包](https://github.com/liuxuefei99/PowerLiter/releases/download/pubpowerliter-2026.12.15/pubpowerliter.zip)　·　[示例指令](#示例指令)　·　[离线示例](#离线示例)　·　[归档清单](#归档清单)　·　[脚本](scripts/pubpowerliter.py)
 
 ## 从一篇神经母细胞瘤论文开始
 

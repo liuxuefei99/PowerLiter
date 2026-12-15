@@ -2,7 +2,7 @@
 
 人类肿瘤全外显子测序（WES）分析。可以从双端 FASTQ 开始，也可以用已有的 BAM、VCF 或 MAF 继续做[下游分析](#下游分析)。
 
-[下载 ZIP](https://github.com/liuxuefei99/knowledge-base/releases/download/wespowerliter-2026.12.15.1/wespowerliter.zip)　·　[安装](https://github.com/liuxuefei99/knowledge-base#安装)　·　[从 FASTQ 开始](references/quickstart.md)　·　[设计表模板](examples/design.tsv)
+[下载 ZIP](https://github.com/liuxuefei99/PowerLiter/releases/download/wespowerliter-2026.12.15.1/wespowerliter.zip)　·　[安装](https://github.com/liuxuefei99/PowerLiter#安装)　·　[从 FASTQ 开始](references/quickstart.md)　·　[设计表模板](examples/design.tsv)
 
 ## 分析流程
 
