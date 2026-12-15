@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+papers/
+demo-output/
+dist/
+下载日志.jsonl
+文献元数据.json
+归档审计.json
+README_来源与缺口.txt

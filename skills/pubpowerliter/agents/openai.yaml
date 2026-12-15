@@ -1,0 +1,4 @@
+interface:
+  display_name: "PubPowerLiter"
+  short_description: "先连接 Chrome 或 Edge，按授权机构检索并归档论文全文和附件"
+  default_prompt: "请用 $pubpowerliter 先检查 Chrome 或 Edge 的控制扩展，缺失时安装并验证，按需引导我在机构官网安全登录，再查询并归档论文全文、附图和补充材料。"
