@@ -1,6 +1,8 @@
 """Offline regression checks using the bundled, fictional TSV examples."""
 import csv
+import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -9,6 +11,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "examples"
+BASH = os.environ.get("WES_BASH") or shutil.which("bash")
 
 
 class Examples(unittest.TestCase):
@@ -105,6 +108,56 @@ class Examples(unittest.TestCase):
         self.compare(status=2)
         self.assertFalse(list(self.output.iterdir()))
         self.assertEqual(self.calls.read_text(encoding="utf-8"), "keep")
+
+    def demo(self, paired):
+        project = self.work / ("paired case" if paired else "single case")
+        mode = ["--paired"] if paired else []
+        self.run_tool("start_wes.py", "--demo", "--project", project, *mode)
+        self.assertEqual({p.name for p in (project / "plan").iterdir()}, {"PLAN.md", "config.sh"})
+        return project / "plan" / "config.sh"
+
+    def preview(self, tool, config, *args, expect_failure=False):
+        env = dict(os.environ, WES_PYTHON=Path(sys.executable).as_posix())
+        cmd = [BASH, "scripts/" + tool + ".sh", config.as_posix(), *args]
+        result = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, timeout=30)
+        self.assertEqual(result.returncode != 0, expect_failure, result.stderr)
+        return result.stdout.decode("utf-8", errors="replace")
+
+    @unittest.skipUnless(BASH, "Bash not installed")
+    def test_single_sample_modes(self):
+        cfg = self.demo(False)
+        single = self.preview("run_wes", cfg, "all", "--dry-run")
+        self.assertIn("ApplyBQSR", single)
+        self.assertNotIn("Mutect2", single)
+        solo = self.preview("run_wes", cfg, "tumor-only", "--dry-run")
+        self.assertIn("--panel-of-normals", solo)
+        self.assertNotIn(" -normal ", solo)
+        self.preview("run_wes", cfg, "call", "--dry-run", expect_failure=True)
+        self.preview("run_strelka", cfg, "--dry-run", expect_failure=True)
+
+    @unittest.skipUnless(BASH, "Bash not installed")
+    def test_paired_resource_and_analysis_plan(self):
+        cfg = self.demo(True)
+        setup = self.preview("setup_wes", cfg, "all", "--dry-run")
+        self.assertIn("gatk4", setup)
+        self.assertIn("af-only-gnomad", setup)
+        self.assertIn("Homo_sapiens_assembly38.fasta", setup)
+        pair = self.preview("run_wes", cfg, "all", "--dry-run")
+        self.assertEqual(pair.count("bwa mem"), 2)
+        self.assertIn("-normal N01", pair)
+        self.assertIn("FilterMutectCalls", pair)
+        self.assertIn("configureStrelkaSomaticWorkflow.py", self.preview("run_strelka", cfg, "--dry-run"))
+        self.preview("run_wes", cfg, "tumor-only", "--dry-run", expect_failure=True)
+
+    @unittest.skipUnless(BASH, "Bash not installed")
+    def test_demo_rejects_execution_and_unsafe_config(self):
+        cfg = self.demo(True)
+        self.preview("run_wes", cfg, "all", expect_failure=True)
+        self.preview("setup_wes", cfg, "all", expect_failure=True)
+        self.preview("run_strelka", cfg, expect_failure=True)
+        with cfg.open("a", encoding="utf-8") as stream:
+            stream.write("UNEXPECTED=1\n")
+        self.preview("run_wes", cfg, "all", "--dry-run", expect_failure=True)
 
 
 if __name__ == "__main__":

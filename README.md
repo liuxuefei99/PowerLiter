@@ -5,7 +5,7 @@
 | Skill | 功能 | 下载 | 示例 |
 | :--- | :--- | :---: | :--- |
 | **[PubPowerLiter](skills/pubpowerliter/)** | 按 DOI、PMID 或文献清单归档全文、补图和附表，列出缺失文件 | [ZIP](https://github.com/liuxuefei99/knowledge-base/releases/download/pubpowerliter-2026.12.15/pubpowerliter.zip) | [论文归档](skills/pubpowerliter/README.md#示例指令) · [附表去重](skills/pubpowerliter/README.md#离线示例) |
-| **[WESpowerLiter](skills/wespowerliter/)** | 核对肿瘤与对照样本，比较体细胞变异，生成外显子分析脚本 | [ZIP](https://github.com/liuxuefei99/knowledge-base/releases/download/wespowerliter-2026.12.15/wespowerliter.zip) | [样本配对](skills/wespowerliter/README.md#样本配对) · [变异比对](skills/wespowerliter/README.md#变异比对) |
+| **[WESpowerLiter](skills/wespowerliter/)** | 检查软件与参考文件，从 FASTQ 运行外显子比对和变异检测 | [ZIP](https://github.com/liuxuefei99/knowledge-base/releases/download/wespowerliter-2026.12.15.1/wespowerliter.zip) | [新项目](skills/wespowerliter/references/quickstart.md) · [变异比对](skills/wespowerliter/README.md#变异比对) |
 
 ## 安装
 
@@ -18,7 +18,7 @@
 | [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/` | `~/.agents/skills/` | `$pubpowerliter` | `$wespowerliter` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `~/.claude/skills/` | `/pubpowerliter` | `/wespowerliter` |
 
-离线示例需要 Python 3.10 或更高版本。文献检索见[机构访问说明](skills/pubpowerliter/references/browser-access.md)，真实 WES 项目见 [Linux 样本核对](skills/wespowerliter/references/samples.md)。
+离线示例需要 Python 3.10 或更高版本。文献检索见[机构访问说明](skills/pubpowerliter/references/browser-access.md)，真实 WES 项目见 [Linux 环境与路径配置](skills/wespowerliter/references/quickstart.md)。
 
 ### 从本地仓库安装
 

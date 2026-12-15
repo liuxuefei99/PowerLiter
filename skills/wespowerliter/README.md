@@ -1,8 +1,33 @@
 # WESpowerLiter
 
-肿瘤全外显子测序（WES）分析。核对样本与对照，生成 Linux 分析脚本，整理体细胞变异、拷贝数和多区域取样结果。
+人类肿瘤全外显子测序（WES）。给出 Linux 上的 FASTQ 路径，检查配对、软件和参考文件，按样本设计运行质控、比对和变异检测。
 
-[下载 ZIP](https://github.com/liuxuefei99/knowledge-base/releases/download/wespowerliter-2026.12.15/wespowerliter.zip)　·　[安装](https://github.com/liuxuefei99/knowledge-base#安装)　·　[设计表模板](examples/design.tsv)　·　[SKILL.md](SKILL.md)
+[下载 ZIP](https://github.com/liuxuefei99/knowledge-base/releases/download/wespowerliter-2026.12.15.1/wespowerliter.zip)　·　[安装](https://github.com/liuxuefei99/knowledge-base#安装)　·　[从 FASTQ 开始](references/quickstart.md)　·　[设计表模板](examples/design.tsv)
+
+## 新项目
+
+```text
+$wespowerliter 检查 /work/exome/raw 下的 FASTQ，项目目录用 /work/exome。
+先复用服务器已有的软件和 hg38 参考，列出缺项、目标路径和安装下载命令。
+```
+
+| 交付文件 | 可以运行到哪一步 |
+| --- | --- |
+| 一个样本的 R1 和 R2 | fastp、BWA、排序、标记重复、BQSR，输出 BAM 和索引 |
+| 已确认单肿瘤，另有捕获 BED、gnomAD 和正常样本面板 | 可单独运行 Mutect2 肿瘤模式，输出候选变异 |
+| 肿瘤和匹配正常对照各一对，另有捕获 BED | 配对 Mutect2，可加 Manta、Strelka 并比较两种结果 |
+
+在解压后的技能目录预览一个配对项目。演示只生成计划和命令，不下载参考文件或运行测序软件。
+
+```bash
+python3 scripts/start_wes.py --demo --paired --project demo-wes
+bash scripts/setup_wes.sh demo-wes/plan/config.sh all --dry-run
+bash scripts/run_wes.sh demo-wes/plan/config.sh all --dry-run
+```
+
+[真实项目的路径示例和运行命令](references/quickstart.md) · [参考文件及下载来源](references/hg38.tsv)
+
+## 已有结果
 
 | 已有材料 | 可以直接做什么 |
 | --- | --- |
@@ -69,4 +94,4 @@ $wespowerliter 按项目的 design.tsv 检查 Linux 上 raw/ 目录中的双端�
 | [新抗原](references/neoantigens.md) | VEP、HLA 分型和 pVACseq 的输入核对 |
 | [作图与演化](references/evolution.md) | maftools、SBS96、MesKit 和 CCF |
 
-安装包提供样本核对与变异比对脚本。其余模块指导助手根据项目生成或检查脚本，分析软件与参考资源需在 Linux 环境中准备。请在授权服务器处理真实数据。
+注释、拷贝数、MSI、HLA、新抗原及演化分析由助手按项目生成或检查脚本。真实数据仅在获授权的 Linux 服务器上处理。

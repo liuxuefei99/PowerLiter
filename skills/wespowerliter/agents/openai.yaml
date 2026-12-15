@@ -1,4 +1,4 @@
 interface:
   display_name: "WESpowerLiter"
-  short_description: "核对肿瘤与正常样本配对，生成外显子分析脚本，检查多区域取样设计"
-  default_prompt: "用 $wespowerliter 核对项目的设计表和双端文件名，列出肿瘤与对照配对、缺失文件和各病例的独立取样点数。先不提交分析。"
+  short_description: "从 FASTQ 核对软件和参考路径，准备外显子比对与变异检测"
+  default_prompt: "用 $wespowerliter 检查新项目的 FASTQ 配对、软件和参考文件，列出缺项、安装下载命令与完整路径，预览可以执行的分析步骤。"
