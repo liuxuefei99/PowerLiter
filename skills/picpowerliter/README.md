@@ -4,6 +4,8 @@ PicPowerLiter 是一款用于 Codex 和 Claude Code 的照片创作 Skill。
 
 **上传一张照片，从 24 种风格里任选。选几种，就分别出几张图。**
 
+当然，你也可以选择「全部 24」，用同一张原片生成 **24 张风格各异的照片**。
+
 [下载 Skill 和风格选择器](https://github.com/liuxuefei99/PowerLiter/releases/download/picpowerliter-2026.12.15.1/picpowerliter.zip)　·　[安装](#换成你的照片)　·　[看全部 24 种效果](examples/README.md)
 
 比如，在 Codex 里附上照片，再发这条指令。
