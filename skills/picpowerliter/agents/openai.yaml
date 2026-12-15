@@ -1,4 +1,4 @@
 interface:
   display_name: "PicPowerLiter"
-  short_description: "从同一张原片分别创作插画、贴纸、海报和旅行手记，可按编号挑选 24 种风格"
-  default_prompt: "用 $picpowerliter 把这张照片分别做成 11 旅行贴纸、13 钢笔小故事和 29 月夜木刻海报。每幅都从原片开始，完成后和原片一起展示。"
+  short_description: "上传一张照片，在 24 种风格中任选，每种单独生成一张图"
+  default_prompt: "$picpowerliter 把这张照片做成 11 旅行贴纸、17 双色组画和 28 日光插画。分别从原图创作，保存成三张独立图片。"

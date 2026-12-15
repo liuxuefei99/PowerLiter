@@ -45,4 +45,4 @@ python scripts/brushwork.py examples/zhalong/original.jpg --out painting --seed 
 
 图库的第 23 幅来自早期版本。这里重新编写的绘制算法根据局部明暗与轮廓调整笔触，成片会有差异。
 
-[回到作品页](../README.md)
+[返回使用指南](../README.md)

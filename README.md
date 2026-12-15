@@ -6,7 +6,7 @@
 | :--- | :--- | :---: | :--- |
 | **[PubPowerLiter](skills/pubpowerliter/)** | 按 DOI、PMID 或文献清单归档全文、补图和附表，列出缺失文件 | [ZIP](https://github.com/liuxuefei99/PowerLiter/releases/download/pubpowerliter-2026.12.15/pubpowerliter.zip) | [论文归档](skills/pubpowerliter/README.md#示例指令) · [附表去重](skills/pubpowerliter/README.md#离线示例) |
 | **[WESpowerLiter](skills/wespowerliter/)** | **肿瘤 WES**　从 FASTQ 到体细胞变异检测<br>**下游分析**　MSI、CNV/LOH、突变谱、HLA 分型、新抗原预测与多区域克隆演化 | [ZIP](https://github.com/liuxuefei99/PowerLiter/releases/download/wespowerliter-2026.12.15.1/wespowerliter.zip) | [分析流程](skills/wespowerliter/README.md#分析流程) · [下游分析](skills/wespowerliter/README.md#下游分析) |
-| **[PicPowerLiter](skills/picpowerliter/)** | **一张照片，24 种风景**<br>旅行贴纸、钢笔小故事、电影海报、地图纪行与笔触油画 | [ZIP](https://github.com/liuxuefei99/PowerLiter/releases/download/picpowerliter-2026.12.15/picpowerliter.zip) | [扎龙图集](skills/picpowerliter/README.md) · [换成你的照片](skills/picpowerliter/README.md#换成你的照片) |
+| **[PicPowerLiter](skills/picpowerliter/)** | 上传一张照片，从 **24 种风格** 中任选几种，分别生成贴纸、插画、海报等独立图片 | [ZIP](https://github.com/liuxuefei99/PowerLiter/releases/download/picpowerliter-2026.12.15.1/picpowerliter.zip) | [第一条指令](skills/picpowerliter/README.md) · [选风格](skills/picpowerliter/examples/README.md) |
 
 ## 安装
 
@@ -19,7 +19,7 @@
 | [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/` | `~/.agents/skills/` | `$pubpowerliter` · `$wespowerliter` · `$picpowerliter` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `~/.claude/skills/` | `/pubpowerliter` · `/wespowerliter` · `/picpowerliter` |
 
-PicPowerLiter 解压后可直接打开 `picpowerliter/examples/index.html` 对照原片与成片。生成式创作需要支持原片编辑的图像工具。
+PicPowerLiter 解压后可打开 `picpowerliter/examples/index.html`，对照样例选风格，复制指令。把指令和自己的照片一起发给已安装 Skill、支持原图编辑的客户端。
 
 命令行示例需要 Python 3.10 或更高版本。文献检索见[机构访问说明](skills/pubpowerliter/references/browser-access.md)，真实 WES 项目见 [Linux 环境与路径配置](skills/wespowerliter/references/quickstart.md)。
 

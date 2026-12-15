@@ -1,84 +1,57 @@
 # PicPowerLiter
 
-**一张照片，24 种风景**
+PicPowerLiter 是一款用于 Codex 和 Claude Code 的照片创作 Skill。
 
-在扎龙湿地拍下这张照片时，镜头里有一排云、几丛芦苇，右下角还伸进来一小截沙洲。换一种画法，那截沙洲就接住了阳光。
+**上传一张照片，从 24 种风格里任选。选几种，就分别出几张图。**
 
-| 原片 · 扎龙湿地 | 28 · 日光叙事插画 |
-| :---: | :---: |
-| [![原片 · 扎龙湿地](examples/zhalong/original.jpg)](examples/zhalong/original.jpg) | [![28 · 日光叙事插画](examples/zhalong/28.jpg)](examples/zhalong/28.jpg) |
+[下载 Skill 和风格选择器](https://github.com/liuxuefei99/PowerLiter/releases/download/picpowerliter-2026.12.15.1/picpowerliter.zip)　·　[安装](#换成你的照片)　·　[看全部 24 种效果](examples/README.md)
 
-一个孩子蹲在水边放纸船，芦苇成了电影海报的主角。白天换成了夜晚，沿着月亮的倒影，还能找到原来的岸线。
+比如，在 Codex 里附上照片，再发这条指令。
 
-| 13 · 照片与钢笔小故事 | 21 · 复古电影海报 | 29 · 月夜木刻海报 |
-| :---: | :---: | :---: |
-| [![13 · 照片与钢笔小故事](examples/zhalong/13.jpg)](examples/zhalong/13.jpg) | [![21 · 复古电影海报](examples/zhalong/21.jpg)](examples/zhalong/21.jpg) | [<img src="examples/zhalong/29.png" width="687" alt="29 · 月夜木刻海报">](examples/zhalong/29.png) |
+```text
+$picpowerliter 把这张照片做成 11 旅行贴纸、17 双色组画和 28 日光插画。
+分别从原图创作，保存成三张独立图片。
+```
 
-[下载 PicPowerLiter 和离线画廊](https://github.com/liuxuefei99/PowerLiter/releases/download/picpowerliter-2026.12.15/picpowerliter.zip)　·　[全部作品](#全部作品)　·　[安装](https://github.com/liuxuefei99/PowerLiter#安装)　·　[作品来源](references/credits.md)
+| 输入 · 一张照片 | 输出 1 · 旅行贴纸 | 输出 2 · 双色组画 | 输出 3 · 日光插画 |
+| :---: | :---: | :---: | :---: |
+| [<img src="examples/zhalong/original.jpg" width="220" alt="输入 · 一张照片">](examples/zhalong/original.jpg) | [<img src="examples/zhalong/11.png" width="220" alt="输出 1 · 旅行贴纸">](examples/zhalong/11.png) | [<img src="examples/zhalong/17.jpg" width="220" alt="输出 2 · 双色组画">](examples/zhalong/17.jpg) | [<img src="examples/zhalong/28.jpg" width="220" alt="输出 3 · 日光插画">](examples/zhalong/28.jpg) |
+
+示例原片由刘雪飞摄于扎龙湿地。换成你拍的街景、宠物或旅行合影，也可以用同一句指令。
 
 ## 换成你的照片
 
-上传一张原片，挑几个喜欢的编号。想看全套时，直接说「做全部 24 种」。
+1. **安装**　[下载 ZIP](https://github.com/liuxuefei99/PowerLiter/releases/download/picpowerliter-2026.12.15.1/picpowerliter.zip) 并解压。把整个 `picpowerliter` 文件夹复制到项目中的 `.agents/skills/`（Codex）或 `.claude/skills/`（Claude Code）。
+2. **选风格**　打开解压后的 `picpowerliter/examples/index.html`，看原片与成片对照，选中喜欢的风格，复制指令。也可以直接说出风格名。
+3. **发照片**　在装好 Skill 的客户端里附上自己的照片，粘贴指令并发送。Codex 用 `$picpowerliter`，Claude Code 用 `/picpowerliter`。
+
+生成式创作需要客户端配有能编辑原图的图像工具。风格选择器可以离线使用，只负责预览效果和生成指令。
+
+## 按用途选风格
+
+| 想做什么 | 可以这样说 |
+| :--- | :--- |
+| 给旅行照加一点故事 | [13 钢笔小故事](examples/README.md#把照片做成旅行纪念) · 让画里的小人和照片中的景物发生互动。 |
+| 做一张电影海报 | [21 复古电影海报](examples/README.md#做一张海报) · 用原片里的主体做主角，帮我取个简短片名。 |
+| 想保留原片，也想要手绘版 | [22 水彩双联页](examples/README.md#保留原片再配一幅画) · 一边放原片，一边画成水彩，拼成一幅。 |
+| 想比较白天和夜晚 | [28 日光插画](examples/README.md#试试不同的画材)和 [29 月夜木刻](examples/README.md#做一张海报) · 保留相同的主体和视角，各出一张。 |
+
+记住编号后，可以省略风格名。
 
 ```text
-用 $picpowerliter 把这张照片做成 11 旅行贴纸、13 钢笔小故事和 29 月夜木刻海报。
-每一张都从原片开始。保留远处的树线、近处的芦苇和右侧的沙洲。
-把三张成片分别保存，再和原片放在一起看。
+$picpowerliter 用我上传的照片做 13、21、29，每种一张。
 ```
 
-在 Claude Code 中用 `/picpowerliter`。生成式作品需要客户端配有能读取原片的图像工具。14 地理纪行需要地点和地图数据，23 笔触油画可以在本地生成可编辑的 SVG。[查看工具和命令](references/tools.md)
-
-## 全部作品
-
-算上开头的 4 幅，一共 **24 幅**。点图可以放大。下载 ZIP 并完整解压后，打开 `picpowerliter/examples/index.html`，用左右方向键对照原片看每一种变化。
-
-### 把云、沙洲和芦苇拆开看
-
-| 11 · 旅行贴纸 | 17 · 双色解构组画 | 01 · 复古编辑插画 |
+| 13 · 钢笔小故事 | 21 · 复古电影海报 | 29 · 月夜木刻 |
 | :---: | :---: | :---: |
-| [<img src="examples/zhalong/11.png" width="830" alt="11 · 旅行贴纸">](examples/zhalong/11.png) | [![17 · 双色解构组画](examples/zhalong/17.jpg)](examples/zhalong/17.jpg) | [![01 · 复古编辑插画](examples/zhalong/01.jpg)](examples/zhalong/01.jpg) |
+| [<img src="examples/zhalong/13.jpg" width="280" alt="13 · 钢笔小故事">](examples/zhalong/13.jpg) | [<img src="examples/zhalong/21.jpg" width="280" alt="21 · 复古电影海报">](examples/zhalong/21.jpg) | [<img src="examples/zhalong/29.png" width="280" alt="29 · 月夜木刻">](examples/zhalong/29.png) |
 
-### 照片的另一半
+[按用途浏览全部 24 种风格](examples/README.md)　·　[查看两个示例的实际提示词](examples/prompts.md)　·　[作品来源](references/credits.md)
 
-| 05 · 照片印章档案 | 07 · 象牙白抽象双联页 | 19 · 照片与余像版画 | 22 · 水彩记忆双联页 |
-| :---: | :---: | :---: | :---: |
-| [![05 · 照片印章档案](examples/zhalong/05.jpg)](examples/zhalong/05.jpg) | [![07 · 象牙白抽象双联页](examples/zhalong/07.jpg)](examples/zhalong/07.jpg) | [![19 · 照片与余像版画](examples/zhalong/19.jpg)](examples/zhalong/19.jpg) | [![22 · 水彩记忆双联页](examples/zhalong/22.jpg)](examples/zhalong/22.jpg) |
+## 本地工具
 
-### 只留一线蓝色
+- **14 地理纪行**　提供地点和对应的地图数据，生成带地图的照片和独立透明图层。
+- **23 笔触油画**　用自己的图片生成可编辑的分层 SVG 和 PNG 预览。
+- **批量计划**　给多张照片列出创作清单和输出文件名，方便核对进度。
 
-| 02 · 极简纸刊海报 | 03 · 撕纸场景拼贴 | 04 · 场景提炼版画 |
-| :---: | :---: | :---: |
-| [![02 · 极简纸刊海报](examples/zhalong/02.jpg)](examples/zhalong/02.jpg) | [![03 · 撕纸场景拼贴](examples/zhalong/03.jpg)](examples/zhalong/03.jpg) | [![04 · 场景提炼版画](examples/zhalong/04.jpg)](examples/zhalong/04.jpg) |
-
-### 换一张纸，换一种颜色
-
-| 08 · 稚拙平涂绘画 | 15 · 点阵印刷海报 | 18 · 白纸手绘日记 | 20 · 日常情绪几何海报 |
-| :---: | :---: | :---: | :---: |
-| [![08 · 稚拙平涂绘画](examples/zhalong/08.jpg)](examples/zhalong/08.jpg) | [![15 · 点阵印刷海报](examples/zhalong/15.jpg)](examples/zhalong/15.jpg) | [![18 · 白纸手绘日记](examples/zhalong/18.jpg)](examples/zhalong/18.jpg) | [![20 · 日常情绪几何海报](examples/zhalong/20.jpg)](examples/zhalong/20.jpg) |
-
-### 同一条岸线，三种笔法
-
-| 24 · 留白钢笔速写 | 25 · 极简观察插画 | 26 · 旅行马克笔速写 |
-| :---: | :---: | :---: |
-| [![24 · 留白钢笔速写](examples/zhalong/24.jpg)](examples/zhalong/24.jpg) | [![25 · 极简观察插画](examples/zhalong/25.jpg)](examples/zhalong/25.jpg) | [![26 · 旅行马克笔速写](examples/zhalong/26.jpg)](examples/zhalong/26.jpg) |
-
-### 地图、笔触和材料
-
-| 14 · 地理纪行 | 23 · 笔触油画 | 27 · 材料蒙太奇 |
-| :---: | :---: | :---: |
-| [![14 · 地理纪行](examples/zhalong/14.jpg)](examples/zhalong/14.jpg) | [![23 · 笔触油画](examples/zhalong/23.jpg)](examples/zhalong/23.jpg) | [![27 · 材料蒙太奇](examples/zhalong/27.jpg)](examples/zhalong/27.jpg) |
-
-原片 · 刘雪飞，黑龙江扎龙湿地。第 14 幅标注大致区域，地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [VersaTiles](https://versatiles.org/) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)。
-
-图集保留了早期作品的编号。22 幅来自既有创作，11 和 29 是用同一原片为公开版新做的两幅。[查看这两幅的实际提示词](examples/prompts.md) · [24 种创作说明](references/styles.json) · [作者与来源](references/credits.md)
-
-## 不用模型也能先试
-
-在解压后的 `picpowerliter` 目录中运行。第一条列出所有风格，第二条生成一份四项创作计划，均只需要 Python 3.10 或更高版本。
-
-```sh
-python scripts/plan.py --list
-python scripts/plan.py examples/zhalong/original.jpg --styles 11 13 14 29 --place 扎龙湿地 --out plan.md
-```
-
-计划列出构图要求和目标文件名。想直接得到图片，可以用[扎龙示例运行地理纪行和笔触油画](references/tools.md)。离线画廊可直接打开，无需安装 Python。
+[安装绘图依赖与运行命令](references/tools.md) · [Skill 执行说明](SKILL.md)
