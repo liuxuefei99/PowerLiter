@@ -6,7 +6,7 @@
 | :--- | :--- | :---: | :--- |
 | **[PubPowerLiter](skills/pubpowerliter/)** | 按 DOI、PMID 或文献清单归档全文、补图和附表，列出缺失文件 | [ZIP](https://github.com/liuxuefei99/PowerLiter/releases/download/pubpowerliter-2026.12.15/pubpowerliter.zip) | [论文归档](skills/pubpowerliter/README.md#示例指令) · [附表去重](skills/pubpowerliter/README.md#离线示例) |
 | **[WESpowerLiter](skills/wespowerliter/)** | **肿瘤 WES**　从 FASTQ 到体细胞变异检测<br>**下游分析**　MSI、CNV/LOH、突变谱、HLA 分型、新抗原预测与多区域克隆演化 | [ZIP](https://github.com/liuxuefei99/PowerLiter/releases/download/wespowerliter-2026.12.15.1/wespowerliter.zip) | [分析流程](skills/wespowerliter/README.md#分析流程) · [下游分析](skills/wespowerliter/README.md#下游分析) |
-| **[SCpowerLiter](skills/scpowerliter/)** | **单细胞定量**　10x、BD、新格元统一到 36,601 行基因矩阵<br>**下游分析**　velocyto 生成 loom，Numbat 按供者分相、按文库推断 CNV | [ZIP](https://github.com/liuxuefei99/PowerLiter/releases/download/scpowerliter-v1.0.0/scpowerliter.zip) | [三步分析](skills/scpowerliter/README.md#三步分析) · [配置样例](skills/scpowerliter/examples/) · [样本交付](skills/scpowerliter/references/acceptance.md) |
+| **[SCpowerLiter](skills/scpowerliter/)** | **一对 FASTQ + 平台名**　10x、BD WTA、新格元 V2 自动准备软件、参考和索引<br>**分析结果**　36,601 行表达矩阵、velocyto loom 和 Numbat CNV 推断 | [ZIP](https://github.com/liuxuefei99/PowerLiter/releases/download/scpowerliter-v1.1.0/scpowerliter.zip) | [单库示例](skills/scpowerliter/README.md#一对-fastq-怎么跑) · [三步分析](skills/scpowerliter/README.md#三步分析) · [样本交付](skills/scpowerliter/references/acceptance.md) |
 | **[PicPowerLiter](skills/picpowerliter/)** | 上传一张照片，从 **24 种风格** 中任选几种，分别生成贴纸、插画、海报等独立图片 | [ZIP](https://github.com/liuxuefei99/PowerLiter/releases/download/picpowerliter-2026.12.15.1/picpowerliter.zip) | [第一条指令](skills/picpowerliter/README.md) · [选风格](skills/picpowerliter/examples/README.md) |
 
 ## 安装

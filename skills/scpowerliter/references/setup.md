@@ -1,6 +1,15 @@
 # 软件、参考和样本表
 
-从 [examples/config.json](../examples/config.json) 起步。示例路径均为 Linux 绝对路径，命令从解压后的 `scpowerliter/` 执行。先找现有软件和参考，缺失时只在目标 Linux 服务器上准备。任何原始组学数据都不得经 Windows 或 WSL 下载、暂存或转发。
+单个文库只有一对 FASTQ 时，用 [`sc.py pair`](../README.md#一对-fastq-怎么跑) 即可，程序生成配置和样本表。先在 Linux 数据盘进入项目目录，例如
+
+```bash
+cd /srv/project
+python3 /srv/skills/scpowerliter/scripts/sc.py pair --platform BD S01_R1.fastq.gz S01_R2.fastq.gz
+```
+
+首次运行自动[安装软件](installation.md)和[下载参考并建索引](reference-downloads.md)。只准备和检查时加 `--preflight-only`，正式运行时去掉此参数。共用服务器可将软件和参考路径写入 `$SCPOWERLITER_HOME/site.json`，仅填写已有的 `tools`、`references` 和资源配额。
+
+多文库、多个 lane 或接续已有结果，按下文填写 [examples/config.json](../examples/config.json)。示例路径均为 Linux 绝对路径，清单命令从解压后的 `scpowerliter/` 执行。原始组学数据不得经 Windows 或 WSL 下载、暂存或转发。
 
 ## 项目目录
 

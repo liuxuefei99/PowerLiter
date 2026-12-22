@@ -84,6 +84,16 @@ def check_reference(refs):
     return archive, names, features
 
 
+def vendor_env(root):
+    """Rhapsody preserves the parent environment. Keep the Numbat R library out of CWL."""
+    env = os.environ.copy()
+    for key in ('R_HOME', 'R_LIBS', 'R_LIBS_SITE', 'R_PROFILE', 'R_ENVIRON'):
+        env.pop(key, None)
+    env.update(R_LIBS_USER=str(root / 'Program' / '.disabled-bd-user-library'),
+               R_PROFILE_USER=os.devnull, R_ENVIRON_USER=os.devnull, PYTHONNOUSERSITE='1')
+    return env
+
+
 def run(config, sample_id, preflight):
     require_linux()
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*', sample_id):
@@ -122,7 +132,8 @@ def run(config, sample_id, preflight):
         'Maximum_Threads': threads,
     }
     command = [str(launcher), 'pipeline']
-    subprocess.run([*command, '--help'], stdout=subprocess.DEVNULL, check=True, cwd=root)
+    env = vendor_env(root)
+    subprocess.run([*command, '--help'], stdout=subprocess.DEVNULL, check=True, cwd=root, env=env)
     print(json.dumps({
         'sample': sample_id, 'paired_filesets': len(reads) // 2,
         'expected_read_pairs': pairs, 'STAR': version, 'pysam': pysam.__version__,
@@ -138,7 +149,7 @@ def run(config, sample_id, preflight):
     native = work / 'native'
     job_file = work / 'inputs.json'
     job_file.write_text(json.dumps(job, indent=2) + '\n', encoding='utf-8')
-    env = dict(os.environ, TMPDIR=str(tmp), TEMP=str(tmp), TMP=str(tmp))
+    env.update(TMPDIR=str(tmp), TEMP=str(tmp), TMP=str(tmp))
     base = [*command, '--no-parallel', '--tmpdir-prefix', str(tmp / 'step.'),
             '--tmp-outdir-prefix', str(tmp / 'out.')]
     subprocess.run([*base, '--validate', job_file], check=True, cwd=work, env=env)

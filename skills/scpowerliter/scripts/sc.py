@@ -74,7 +74,8 @@ def manifest(cfg, measure=False):
                 "Only supported gene expression assays may be submitted")
         if kind == "10x":
             positive(cfg["memory_gb"], "memory_gb")
-            require(s["chemistry"] in CHEM, "Confirm a supported 10x 3' chemistry")
+            require(s["chemistry"] in CHEM or (s["chemistry"] == "auto" and "adt" not in s),
+                    "Confirm a supported 10x 3' chemistry")
         elif kind == "bd":
             keys.add("bd_ref")
             numbat.safe_path(cfg["tools"]["rhapsody"])
@@ -145,7 +146,7 @@ def audit_inputs(s, seen, measure=False):
     floor = 1
     r2_floor = 1
     if s["platform"] == "10x":
-        floor = 16 + CHEM[s["chemistry"]]
+        floor = 26 if s["chemistry"] == "auto" else 16 + CHEM[s["chemistry"]]
     elif s["platform"] == "singleron":
         floor = GEX[s["chemistry"]]
         r2_floor = 50
@@ -245,7 +246,12 @@ def inventory(cfg, sets):
             print(donor, sid, *state, sep="\t")
 
 
-def preflight(cfg, sets, steps, path):
+def pair_identity(sample):
+    return [(str(p), st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns)
+            for pair in sample["pairs"] for p in map(Path, pair) for st in [p.stat()]]
+
+
+def preflight(cfg, sets, steps, path, measured=None):
     root = Path(cfg["root"])
     require(root.is_dir() and os.access(root, os.W_OK), f"Provide a writable project root: {root}")
     require(not root.resolve().is_relative_to("/home") and
@@ -337,7 +343,11 @@ def preflight(cfg, sets, steps, path):
         for samples in sets.values():
             for s in samples:
                 print("Checking input pairs:", s["id"], flush=True)
-                audit_inputs(s, seen)
+                if measured is None:
+                    audit_inputs(s, seen)
+                else:
+                    require(len(cfg["samples"]) == 1 and "adt" not in s and measured == pair_identity(s),
+                            "FASTQ changed since measurement")
     print("Preflight OK:", ", ".join(steps))
 
 
@@ -466,13 +476,13 @@ def execute(cfg, path, sets, steps, verify):
             print(json.dumps(report))
 
 
-def main():
+def main(argv=None, *, measured=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("plan", "inventory", "measure", "preflight", "run", "adopt", "verify"))
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--donor", help="Include every library for this donor")
     parser.add_argument("--stage", choices=(*STEPS, "all"), default="all")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.action != "plan":
         native()
     path = args.config.resolve(strict=True)
@@ -499,7 +509,7 @@ def main():
     if args.action == "verify":
         execute(cfg, path, sets, steps, True)
     elif args.action == "preflight":
-        preflight(cfg, sets, steps, path)
+        preflight(cfg, sets, steps, path, measured)
     else:
         import fcntl
         root = Path(cfg["root"])
@@ -516,7 +526,7 @@ def main():
                 require(args.stage == "count", "adopt requires --stage count")
                 adopt(cfg, sets)
                 return
-            preflight(cfg, sets, steps, path)
+            preflight(cfg, sets, steps, path, measured)
             require(cfg == json.loads(path.read_text()), "Config changed during preflight")
             sheet = Path(cfg["root"]) / "Program/samples.tsv"
             sheet.parent.mkdir(exist_ok=True)
@@ -530,6 +540,10 @@ def main():
 
 if __name__ == "__main__":
     try:
-        main()
+        if sys.argv[1:2] == ["pair"]:
+            import quick
+            quick.main(sys.argv[2:])
+        else:
+            main()
     except (ValueError, KeyError, OSError, EOFError, TypeError, ImportError, subprocess.CalledProcessError) as e:
         sys.exit(f"SCpowerLiter {type(e).__name__}: {e}")

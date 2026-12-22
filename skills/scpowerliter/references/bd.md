@@ -2,6 +2,8 @@
 
 适用人源 GRCh38、单文库、未混样的 WTA。每个样本单独跑一次 BD Rhapsody 4.0，保留原生结果，再把 RSEC 矩阵和 R2 比对结果整理为下游输入。Targeted、AbSeq、Sample Tags、VDJ、ATAC 和混样库要另配流程。
 
+单库用 `sc.py pair --platform BD R1.fastq.gz R2.fastq.gz`。部分公共数据的两端会重复同一段描述。缺少标准配对标记时，程序在 `Program/inputs/` 核对两端读名、顺序和数量，给工作副本加上 `/1` 和 `/2`，保留序列和质量值。原文件不变。两端序列完全相同、读名不对应或存在相互矛盾的标记时停止。若文件名和读名均无方向标记，必须按 R1、R2 顺序传入。
+
 ## 1. 安装和自检
 
 以下操作都在 Linux 服务器完成。用 [BD 官方 Linux 安装包](https://bd-rhapsody-bioinfo-docs.genomics.bd.com/resources/pipeline_install_bundle.html)，核对解压后的版本与 [4.0 发布记录](https://bd-rhapsody-bioinfo-docs.genomics.bd.com/release_notes.html)（2026-09-15）一致。官方下载链接会更新。记录实际安装目录、版本和演示报告，换版本时重新核对参数与标签。此处不分发厂商软件、示例数据或基因组。

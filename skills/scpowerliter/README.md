@@ -1,10 +1,44 @@
 # SCpowerLiter
 
-**10x · BD Rhapsody · 新格元**
+**1.1.0　·　10x Chromium　·　BD Rhapsody WTA　·　新格元 GEXSCOPE V2**
 
 从配对 FASTQ 到 **36,601 行基因表达矩阵、loom 和 Numbat CNV 结果**。已有定量结果时，可以只补下游。同一供者的多个文库共用一次分相，分别推断 CNV。
 
-[三平台配置](examples/config.json)　·　[新格元单库示例](examples/singleron.json)　·　[软件和参考](references/setup.md)　·　[样本交付](references/acceptance.md)
+[自动安装](references/installation.md)　·　[参考下载与建索引](references/reference-downloads.md)　·　[样本交付](references/acceptance.md)　·　[多库配置](examples/config.json)
+
+## 一对 FASTQ 怎么跑
+
+把 Linux 上的两个文件路径和平台名发给已安装技能的助手。
+
+```text
+使用 $scpowerliter 跑新格元，文件在 /srv/project/S01_R1.fastq.gz 和 /srv/project/S01_R2.fastq.gz。
+请完成定量、loom 和 Numbat。
+```
+
+也可以在原生 Linux x86-64 数据盘执行以下任意一条命令。假设技能解压到了 `/srv/skills/scpowerliter`。
+
+```bash
+cd /srv/project
+SC=/srv/skills/scpowerliter/scripts/sc.py
+
+python3 "$SC" pair --platform 10x     S01_R1.fastq.gz S01_R2.fastq.gz
+python3 "$SC" pair --platform BD      S02_R1.fastq.gz S02_R2.fastq.gz
+python3 "$SC" pair --platform 新格元  S03_R1.fastq.gz S03_R2.fastq.gz
+```
+
+适用于人源单供者、单文库的常规表达数据。按 R1、R2 顺序传入文件。脚本核对配对关系，统计读对数，生成配置，优先使用现有软件和参考，缺件时自动安装、下载或建索引。
+
+**首次使用**　建议用 Python 3.12，在可联网的 Linux 数据盘运行。10x 缺少 Cell Ranger 时需提供[已授权的 9.0.0 安装包或签名链接](references/installation.md#10x-首次使用)。服务器无法直连数据源时，可指定[同版参考的本地路径或镜像](references/reference-downloads.md#网络受限时)。
+
+完成后查看 `sc-10x-S01/result.json`、`sc-bd-S02/result.json` 或 `sc-singleron-S03/result.json`。默认使用全部过滤细胞。相同命令再次执行会复核已完成结果，出现残缺输出时保留现场并提示查看日志。
+
+| 可选参数 | 用途 |
+| --- | --- |
+| `--out /srv/project/run01` | 指定本次分析目录，每个独立文库使用不同目录 |
+| `--prefix /srv/sc-resources` | 多项目共用软件和参考。也可设置 `SCPOWERLITER_HOME`，默认在当前目录的 `scpowerliter-resources/` |
+| `--threads 12 --memory-gb 96` | 指定线程和 Cell Ranger 内存预算，按服务器配额调整 |
+| `--preflight-only` | 自动准备环境和参考，检查输入后停止 |
+| `--no-install` | 只用已有软件和参考，不下载、不安装 |
 
 ## 从哪个入口开始
 
@@ -29,18 +63,9 @@
 
 从同一份定量结果读取原始 UMI 和 BAM。依次做逐库 SNP 计数、供者内 22 条常染色体分相、逐库 CNV 和克隆推断。没有可信事件或克隆也会记录具体筛选步骤。
 
-## 第一次使用
+## 多个文库或已有结果
 
-给已安装技能的助手一条指令。将路径换成实际的 Linux 项目目录。
-
-```text
-使用 $scpowerliter 处理 Linux 服务器 /srv/sc/raw_Singleron/S01 下的配对 FASTQ。
-这是供者 D01 的新格元 GEXSCOPE V2 文库。先检查软件和参考，缺什么列出安装方法与路径。
-准备好后按 GRCh38-2020-A 定量，交付 36,601 行基因矩阵、loom 和 Numbat 结果。
-已有合格结果直接复用。最后把每个步骤的状态和输出路径列出来。
-```
-
-命令行也可以从本目录直接开始。示例只含虚构路径和数量。`plan` 只解析配置，不读取 FASTQ，也不检测服务器环境。
+同一文库有多个 lane、同一供者需要联合分相、10x 同时有抗体或已有定量目录时，使用[多库清单](examples/config.json)或[新格元清单](examples/singleron.json)。下列命令从技能目录执行。`plan` 只解析示例，不读取 FASTQ。
 
 ```bash
 python3 scripts/sc.py plan --config examples/config.json
@@ -56,7 +81,7 @@ python3 scripts/selftest.py
 | D02 | B01 | BD WTA | 独立分相和推断 |
 | D03 | S01 | 新格元 | 独立分相和推断 |
 
-## 在 Linux 上运行
+### 在 Linux 上按清单运行
 
 按[准备说明](references/setup.md)把一份示例另存为 `/srv/sc/config.json`，删去多余文库，替换路径和读对数。未知读对数时先用 [measure](references/setup.md#填写配置) 统计。以下以 D01 为例，`run` 自动预检后开始执行，`verify` 重新读取交付物。
 
@@ -86,6 +111,16 @@ Program/                    样本表、工作目录、日志和状态
 
 ## 验证范围
 
-三个平台各用一万对真实读段通过 Linux 预检，并复核了已有完整文库的定量结果。10x 与 BD 复核了已交付的 loom、分相和 CNV 结果。新格元 V2 从同一文库选取 192 个细胞，完成 loom、22 条常染色体分相、CNV 推断和结果复核。三份完整文库均未从 FASTQ 重新计算。
+1.1.0 在原生 Linux 上用三份真实文库的配对读段子集实测。每个平台从一对 FASTQ 开始，使用服务器已配好的软件和参考。三份结果的原始和过滤矩阵都通过 36,601 个基因的逐行核对，loom 与等位计数都覆盖全部过滤细胞，22 条常染色体分相通过。
+
+| 平台 | 本次子集的 Numbat 结果 |
+| --- | --- |
+| 10x Chromium | 伪批量筛选后无保留事件 · `NO_CNV_AFTER_PSEUDOBULK_FILTER` |
+| BD Rhapsody WTA | 单细胞筛选后无保留事件 · `NO_CNV_AFTER_CELL_FILTER` |
+| 新格元 GEXSCOPE V2 | 完成 CNV 推断 · `CNV_INFERRED` |
+
+前两项记录的是筛选止点，不能据此判断完整文库不存在 CNV。测试使用子集，未重跑整份文库。
+
+**首次安装另行实测**　隔离目录内安装了已授权的 Cell Ranger、BD 4.0、CeleScope 2.2.2、velocyto、Eagle 和 Numbat。用已有 2020-A 归档验证解压，生成重复区掩码，重新构建 BD 和新格元索引，三个平台均通过预检。测试服务器访问 SourceForge 超时，使用本地 hg38 AF5e4 文件。1000G 面板复用本地文件，另确认官方下载地址返回 ZIP，未重新下载整个面板。
 
 方法来源　[La Manno 等，RNA velocity，Nature 2018](https://pubmed.ncbi.nlm.nih.gov/30089906/)　·　[Gao 等，Numbat，Nature Biotechnology 2023](https://pubmed.ncbi.nlm.nih.gov/36163550/)

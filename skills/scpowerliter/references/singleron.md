@@ -8,7 +8,7 @@
 | CeleScope 原生 `S01/outs/` | `native_outs`，保留原始目录，导出标准矩阵并建立 BAM 索引 |
 | 已完成的标准 `S01/outs/` 及配套 `validation.json` | 用 `sc.py adopt --stage count` 复核后接续下游 |
 
-GEXSCOPE V2 实测使用 CeleScope 2.2.2、`scopeV3.0.1` 与 `GeneFull_Ex50pAS`。在 Linux 上复核完整文库的定量结果，从同一文库选取 192 个细胞运行下游。loom 和等位计数均覆盖全部 192 个细胞，22 条常染色体分相通过，CNV 推断与复核均返回 `CNV_INFERRED`。正式运行默认使用全部过滤细胞。
+GEXSCOPE V2 实测使用 CeleScope 2.2.2、`scopeV3.0.1` 与 `GeneFull_Ex50pAS`。1.1.0 在 Linux 从一对真实 FASTQ 子集开始，使用全部过滤细胞完成 loom、22 条常染色体分相和 CNV 推断。另用全新安装的 CeleScope 和从 2020-A 构建的索引通过单库预检。
 
 ## 1. 安装与配置
 

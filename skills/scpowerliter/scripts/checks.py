@@ -131,8 +131,9 @@ def metrics_10x(outs, s, dims, barcodes, ids):
         name = metrics["chemistry_name"]
         bc = metrics["chemistry_barcode"][0]["length"]
         umi = metrics["chemistry_umi"][0]["length"]
-        require(name in (s["chemistry"], s["chemistry"] + "-polyA") and
-                (bc, umi) == (16, CHEM[s["chemistry"]]), f"Unexpected chemistry: {name}, CB={bc}, UMI={umi}")
+        actual = name.removesuffix("-polyA")
+        require(actual in CHEM and s["chemistry"] in ("auto", actual) and
+                (bc, umi) == (16, CHEM[actual]), f"Unexpected chemistry: {name}, CB={bc}, UMI={umi}")
     for kind, (a, b, nnz) in dims.items():
         with h5py.File(nonempty(outs / f"{kind}_feature_bc_matrix.h5"), "r") as f:
             m = f["matrix"]
