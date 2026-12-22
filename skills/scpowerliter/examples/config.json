@@ -1,0 +1,64 @@
+{
+  "root": "/srv/sc",
+  "threads": 10,
+  "memory_gb": 96,
+  "tools": {
+    "cellranger": "/opt/cellranger-9.0.0/cellranger",
+    "rhapsody": "/opt/bd/rhapsodyPipeline-20260915/rhapsody",
+    "singleron_bin": "/opt/mamba/envs/celescope/bin"
+  },
+  "references": {
+    "transcriptome": "/ref/refdata-gex-GRCh38-2020-A",
+    "gex_features": "/ref/2020-A.gex.tsv.gz",
+    "bd_ref": "/ref/bd",
+    "singleron_ref": "/ref/celescope-GRCh38-2020-A",
+    "mask_gtf": "/ref/hg38_rmsk.gtf",
+    "pileup_script": "/opt/R/library/numbat/bin/pileup_and_phase.R",
+    "eagle": "/opt/Eagle_v2.4.1/eagle",
+    "gmap": "/opt/Eagle_v2.4.1/tables/genetic_map_hg38_withX.txt.gz",
+    "snpvcf": "/ref/genome1K.phase3.SNP_AF5e4.chr1toX.hg38.vcf.gz",
+    "paneldir": "/ref/1000G_hg38"
+  },
+  "samples": [
+    {
+      "id": "T01",
+      "donor": "D01",
+      "platform": "10x",
+      "chemistry": "SC3Pv3",
+      "pairs": [
+        ["/srv/sc/raw/T01/T01_S1_L001_R1_001.fastq.gz", "/srv/sc/raw/T01/T01_S1_L001_R2_001.fastq.gz"],
+        ["/srv/sc/raw/T01/T01_S1_L002_R1_001.fastq.gz", "/srv/sc/raw/T01/T01_S1_L002_R2_001.fastq.gz"]
+      ],
+      "read_pairs": 120000000
+    },
+    {
+      "id": "T02",
+      "donor": "D01",
+      "platform": "10x",
+      "chemistry": "SC3Pv3",
+      "pairs": [
+        ["/srv/sc/raw/T02/T02_S1_L001_R1_001.fastq.gz", "/srv/sc/raw/T02/T02_S1_L001_R2_001.fastq.gz"]
+      ],
+      "read_pairs": 76000000
+    },
+    {
+      "id": "B01",
+      "donor": "D02",
+      "platform": "bd",
+      "pairs": [
+        ["/srv/sc/raw/B01/B01_S1_L001_R1_001.fastq.gz", "/srv/sc/raw/B01/B01_S1_L001_R2_001.fastq.gz"]
+      ],
+      "read_pairs": 76000000
+    },
+    {
+      "id": "S01",
+      "donor": "D03",
+      "platform": "singleron",
+      "chemistry": "GEXSCOPE-V2",
+      "pairs": [
+        ["/srv/sc/raw/S01/S01_S1_L001_R1_001.fastq.gz", "/srv/sc/raw/S01/S01_S1_L001_R2_001.fastq.gz"]
+      ],
+      "read_pairs": 76000000
+    }
+  ]
+}

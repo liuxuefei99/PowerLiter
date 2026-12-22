@@ -1,0 +1,4 @@
+interface:
+  display_name: "SCpowerLiter"
+  short_description: "10x、BD 和新格元单细胞定量、剪接计数与 Numbat 分析"
+  default_prompt: "使用 $scpowerliter 盘点 Linux 项目的文库与历史结果，核对供者、平台、软件、参考和四个交付目录，先列出缺失步骤。"

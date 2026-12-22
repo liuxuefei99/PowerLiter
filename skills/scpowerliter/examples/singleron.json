@@ -1,0 +1,30 @@
+{
+  "root": "/srv/sc",
+  "layout": "Singleron",
+  "threads": 16,
+  "star_sort_gib": 32,
+  "tools": {
+    "singleron_bin": "/srv/envs/celescope222/bin"
+  },
+  "references": {
+    "transcriptome": "/ref/refdata-gex-GRCh38-2020-A",
+    "gex_features": "/ref/2020-A.gex.tsv.gz",
+    "singleron_ref": "/ref/celescope-GRCh38-2020-A",
+    "mask_gtf": "/ref/hg38_rmsk.gtf",
+    "pileup_script": "/opt/R/library/numbat/bin/pileup_and_phase.R",
+    "eagle": "/opt/Eagle_v2.4.1/eagle",
+    "gmap": "/opt/Eagle_v2.4.1/tables/genetic_map_hg38_withX.txt.gz",
+    "snpvcf": "/ref/genome1K.phase3.SNP_AF5e4.chr1toX.hg38.vcf.gz",
+    "paneldir": "/ref/1000G_hg38"
+  },
+  "samples": [{
+    "id": "S01",
+    "donor": "D01",
+    "platform": "singleron",
+    "chemistry": "GEXSCOPE-V2",
+    "pairs": [
+      ["/srv/sc/raw_Singleron/S01/r1.fq.gz", "/srv/sc/raw_Singleron/S01/r2.fq.gz"]
+    ],
+    "read_pairs": 12345678
+  }]
+}
